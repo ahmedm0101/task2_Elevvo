@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Form</title>
+  </head>
+  <body>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f9fafb;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        width: 100%;
+        padding: 0;
+        margin: 0;
+      }
+      .container {
+        width: 100%;
+        height: 100vh;
+        background-color: rgb(3, 196, 196);
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
+        align-items: center;
+      }
+      /* .mainForm {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        gap: 40px;
+        background-color: aqua;
+      } */
+      .formText {
+        margin: 0;
+        font-size: 50px;
+      }
+      .mainForm {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        justify-content: center;
+        gap: 40px;
+        background-color: aqua;
+        padding: 90px;
+        border-radius: 10px;
+        text-align: center;
+        width: 60%;
+        max-width: 600px;
+        box-shadow: 0 10px 30px rgba(4, 98, 123, 0.502);
+      }
+
+      .form {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .formContent {
+        width: 100%;
+      }
+      button {
+        width: 50%;
+        padding: 15px;
+        border: 2px solid #2d96a4;
+        border-radius: 6px;
+        font-size: 20px;
+        background-color: rgba(19, 94, 109, 0.689);
+        color: rgb(1, 53, 83);
+        cursor: pointer;
+      }
+      button:hover {
+        background-color: rgba(39, 179, 207, 0.689);
+        border: 2px solid #206871;
+
+        color: rgb(2, 39, 60);
+        transition: all 0.2s;
+      }
+
+      input,
+      textarea {
+        width: 90%;
+        padding-left: 10px;
+        padding-block: 15px;
+        border: 1px solid #1fb0c3;
+        border-radius: 6px;
+        font-size: 14px;
+        margin: 0 auto;
+        display: block;
+      }
+      textarea {
+        min-height: 100px;
+        max-height: 250px;
+        resize: vertical;
+      }
+    </style>
+    <div class="container">
+      <form class="mainForm" id="formId">
+        <h1 class="formText">Contact Us</h1>
+        <div class="form">
+          <div class="formContent">
+            <input
+              type="text"
+              id="fullName"
+              name="fullName"
+              placeholder="Full Name"
+            />
+          </div>
+          <div class="formContent">
+            <input
+              id="email"
+              type="email"
+              id="email"
+              name="email"
+              placeholder="Email"
+            />
+          </div>
+          <div class="formContent">
+            <input
+              type="text"
+              name="subject"
+              id="subject"
+              placeholder="Subject"
+            />
+          </div>
+          <div class="formContent">
+            <textarea
+              type="text "
+              name="message"
+              id="message"
+              placeholder="Message"
+            ></textarea>
+          </div>
+          <div class="formContent">
+            <button type="submit">Send Message</button>
+          </div>
+        </div>
+      </form>
+    </div>
+    <script>
+      const form = document.getElementById("formId");
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const email = document.getElementById("email").value.trim();
+        const subject = document.getElementById("subject").value.trim();
+        const fullName = document.getElementById("fullName").value.trim();
+        const message = document.getElementById("message").value.trim();
+        if (!email || !subject || !fullName || !message) {
+          alert("Please fill out all fields.");
+          console.log("Ss");
+
+          return;
+        }
+        const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+        if (!email.match(emailPattern)) {
+          alert("Please enter a valid email address.");
+          console.log("Ssss");
+
+          return;
+        }
+        alert("Form submitted successfully!");
+        form.reset();
+      });
+    </script>
+  </body>
+</html>
